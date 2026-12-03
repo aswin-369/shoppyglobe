@@ -22,6 +22,7 @@ function ProductList(){
           key={product.id}
           name={product.title}
           price={product.price}
+          image={product.thumbnail}
           />
         ))}
       </div>
