@@ -1,0 +1,74 @@
+/*Header styling */
+
+.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 30px;
+  background-color: #131921;
+  color: white;
+}
+
+/* Logo */
+
+.logo{
+  font-size: 25px;
+  color: #ff9900;
+}
+
+.navigation a{
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* Search box */
+
+.search-box{
+  display: flex;
+  flex: 1;
+  max-width: 500px;
+}
+
+.search-box input{
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+
+}
+
+.search-box button{
+  padding: 10px 18px;
+  border: none;
+  background-color: #febd69;
+  cursor: pointer;
+}
+
+.cart{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/*Mobile responsive design */
+
+@media (max-width: 600px){
+  .header{
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .logo{
+    font-size: 21px;
+  }
+
+  .search-box{
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}

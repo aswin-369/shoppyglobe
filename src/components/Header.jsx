@@ -1,11 +1,26 @@
 function Header(){
   return (
-    <header>
-      <h1>ShoppyGlobe</h1>
-      <nav>
+    <header className="header">
+
+      <h1 className="logo">ShoppyGlobe</h1>
+
+      <nav className="navigation">
         <a href="/">Home</a>
-        <a href="/">Cart</a>
       </nav>
+      
+      <div className="search-box">
+        <input
+         type="text"
+         placeholder="Search products..."
+        />
+        <button>Search</button>
+      </div>
+
+      <div className="cart">
+        <span>🛒</span>
+        <span>Cart (0)</span>
+      </div>
+
     </header>
   );
 }
