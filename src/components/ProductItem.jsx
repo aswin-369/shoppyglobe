@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
 
 
-
-function ProductItem({ name, price, image}){
+function ProductItem({ id,name, price, image}){
   return (
     <div className=""product-card>
+      <Link to={`/products/${id}`} className="product-link">
       <img
        src={image}
        alt={name}
@@ -13,6 +14,7 @@ function ProductItem({ name, price, image}){
         />
 
       <h3>{name}</h3>
+      </Link>
 
       <p className="product-price">${price}</p>
 
@@ -24,6 +26,7 @@ function ProductItem({ name, price, image}){
 }
 
 ProductItem.propTypes = {
+  id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
   price:PropTypes.number.isRequired,
   image:PropTypes.number.isRequired,

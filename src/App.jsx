@@ -1,14 +1,47 @@
+import {
+   createBrowserRouter, 
+   RouterProvider, 
+   Outlet 
+  } from "react-router-dom";
+
 import Header from "./components/Header";
 import "./App.css";
 import ProductList from "./components/ProductList";
+import ProductDetail from "./pages/ProductDetail";
 
-function App(){
+function Home() {
+  return <ProductList/>
+
+}
+
+function Layout(){
   return (
     <>
-    <Header/>
-    <ProductList/>
+      <Header/>
+      <Outlet/>
     </>
-  );
+  )
+};
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Layout/>,
+    children: [
+      {
+        index: true,
+        element: <Home/>
+      },
+      {
+        path: "products/:id",
+        element: <ProductDetail/>
+      }
+    ]
+  }
+]);
+
+function App(){
+  return <RouterProvider router={router}/>
 }
 
 export default App;
