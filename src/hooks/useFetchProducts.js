@@ -8,6 +8,7 @@ function useFetchProducts(){
   useEffect(() => {
     const fetchProducts = async() => {
       try {
+        setError("");
         const response = await fetch(
           "https://dummyjson.com/products"
         );
