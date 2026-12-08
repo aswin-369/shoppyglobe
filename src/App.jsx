@@ -10,6 +10,7 @@ import ProductList from "./components/ProductList";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
+import NotFound from "./pages/NotFound";
 
 function Home() {
   return <ProductList/>
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout/>,
+    errorElement: <NotFound/>,
     children: [
       {
         index: true,
@@ -45,6 +47,10 @@ const router = createBrowserRouter([
       {
         path: "checkout",
         element: <Checkout/>
+      },
+      {
+        path: "*",
+        element: <NotFound/>
       }
     ]
   }

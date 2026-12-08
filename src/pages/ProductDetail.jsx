@@ -70,7 +70,10 @@ function ProductDetail(){
             Add to Cart
           </button>
 
-          <p>Items in cart: {cartItems.length}</p>
+          <p>Items in cart: {cartItems.reduce(
+            (total, item) => total + item.quantity,
+              0
+              )}</p>
         </div>
     </div>
   );
