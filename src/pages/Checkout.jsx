@@ -1,10 +1,12 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { clearCart } from "../redux/cartSlice";
 
 function Checkout() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const cartItems = useSelector((state) => state.cart.items);
 
@@ -21,6 +23,15 @@ function Checkout() {
   });
 
   const [order, setOrder] = useState(null);
+  useEffect(() => {
+  if (order) {
+    const timer = setTimeout(() => {
+      navigate("/");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }
+    }, [order, navigate]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
