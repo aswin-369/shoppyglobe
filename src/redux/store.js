@@ -34,7 +34,11 @@ export const store = configureStore({
 
 // Save cart to localStorage
 store.subscribe(() => {
-  const cartState = store.getState().cart;
+  try {
+    const cartState = store.getState().cart;
 
-  localStorage.setItem("cart", JSON.stringify(cartState));
+    localStorage.setItem("cart", JSON.stringify(cartState));
+  } catch (error) {
+    console.log("Error saving cart:", error);
+  }
 });
