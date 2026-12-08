@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 
 function ProductItem({ id,name, price, image}){
   return (
-    <div className=""product-card>
+    <div className="product-card">
       <Link to={`/products/${id}`} className="product-link">
       <img
        src={image}

@@ -8,6 +8,8 @@ import Header from "./components/Header";
 import "./App.css";
 import ProductList from "./components/ProductList";
 import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
 function Home() {
   return <ProductList/>
@@ -35,6 +37,14 @@ const router = createBrowserRouter([
       {
         path: "products/:id",
         element: <ProductDetail/>
+      },
+      {
+        path: "cart",
+        element: <Cart/>
+      },
+      {
+        path: "checkout",
+        element: <Checkout/>
       }
     ]
   }

@@ -1,8 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../redux/cartSlice";
 
 function ProductDetail(){
   const { id } = useParams();
+  const dispatch = useDispatch();
+
+  const cartItems = useSelector((state) => state.cart.items);
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -60,6 +65,12 @@ function ProductDetail(){
           <p>Category: {product.category}</p>
 
           <p>Brand: {product.brand}</p>
+
+          <button onClick={() => dispatch(addToCart(product))}>
+            Add to Cart
+          </button>
+
+          <p>Items in cart: {cartItems.length}</p>
         </div>
     </div>
   );

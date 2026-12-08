@@ -40,14 +40,18 @@ const cartSlice = createSlice({
       if(item && quantity >= 1){
         item.quantity = quantity;
       }
-    }
+    },
+    clearCart: (state) => {
+  state.items = [];
+},
   }
 });
 
 export const {
   addToCart,
   removeFromCart,
-  updateQuantity
+  updateQuantity,
+  clearCart
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
