@@ -1,5 +1,6 @@
 
 import { useRouteError, isRouteErrorResponse } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function NotFound() {
   const error = useRouteError();
@@ -24,7 +25,7 @@ function NotFound() {
         <p>Error Details: {error.message}</p>
       )}
 
-      <a href="/">Return to Home</a>
+      <Link to="/">Return to Home</Link>
     </div>
   );
 }
