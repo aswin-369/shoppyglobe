@@ -14,7 +14,9 @@ function CartItem({ item }) {
       <img
         src={item.thumbnail}
         alt={item.title}
+        loading="lazy"
         className="cart-image"
+
       />
 
       <div className="cart-item-details">
