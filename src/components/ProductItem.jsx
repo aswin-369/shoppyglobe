@@ -29,7 +29,7 @@ ProductItem.propTypes = {
   id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
   price:PropTypes.number.isRequired,
-  image:PropTypes.number.isRequired,
+  image:PropTypes.string.isRequired,
 };
 
 export default ProductItem;
