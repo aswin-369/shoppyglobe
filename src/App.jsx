@@ -5,7 +5,7 @@ import {
   } from "react-router-dom";
 import { lazy, Suspense } from "react";
 
-import Header from "./components/Header";
+const Header = lazy(() => import("./components/Header"));
 import "./App.css";
 const ProductList = lazy(() => import("./components/ProductList"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
