@@ -3,14 +3,15 @@ import {
    RouterProvider, 
    Outlet 
   } from "react-router-dom";
+import { lazy, Suspense } from "react";
 
 import Header from "./components/Header";
 import "./App.css";
-import ProductList from "./components/ProductList";
-import ProductDetail from "./pages/ProductDetail";
-import Cart from "./pages/Cart";
-import Checkout from "./pages/Checkout";
-import NotFound from "./pages/NotFound";
+const ProductList = lazy(() => import("./components/ProductList"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Home() {
   return <ProductList/>
@@ -21,9 +22,12 @@ function Layout(){
   return (
     <>
       <Header/>
+
+      <Suspense fallback={ <p>Loading page...</p>}>
       <Outlet/>
+      </Suspense>
     </>
-  )
+  );
 };
 
 const router = createBrowserRouter([
