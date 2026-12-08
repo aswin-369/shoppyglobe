@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { clearCart } from "../redux/cartSlice";
@@ -12,19 +13,19 @@ function Checkout() {
     0
   );
 
-  const [customer, setCustumer] = useState({
+  const [customer, setCustomer] = useState({
     fullName: "",
     email: "",
     phone: "",
     address: "",
   });
 
-  const [order,setOrder] = useState(null);
+  const [order, setOrder] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
 
-    setCustumer({
+    setCustomer({
       ...customer,
       [name]: value,
     });
@@ -32,8 +33,8 @@ function Checkout() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    
-    if(cartItems.length == 0){
+
+    if (cartItems.length === 0) {
       return;
     }
 
@@ -44,47 +45,53 @@ function Checkout() {
     };
 
     setOrder(orderDetails);
-
     dispatch(clearCart());
-    
   };
 
-  if(order){
+  if (order) {
     return (
       <div className="checkout-page">
-        <h1>Order Placed Successfully!</h1>
+        <div className="order-confirmation">
+          <h1>Order Placed Successfully!</h1>
 
-        <p>Thank you, {order.customer.fullName}!</p>
+          <p>Thank you, {order.customer.fullName}!</p>
 
-        <h2>Order Confirmation</h2>
+          <h2>Order Confirmation</h2>
 
-        <p>Email: {order.customer.email}</p>
-        <p>Phone: {order.customer.phone}</p>
-        <p>Address: {order.customer.address}</p>
-
-        <h3>Ordered Products</h3>
-
-        {order.items.map((item) => (
-          <div key={item.id}>
-            <p>{item.title}</p>
-            <p>Quantity: {item.quantity}</p>
-            <p>
-              Subtotal: $
-              {(item.price * item.quantity).toFixed(2)}
-            </p>
+          <div className="customer-info">
+            <p>Email: {order.customer.email}</p>
+            <p>Phone: {order.customer.phone}</p>
+            <p>Address: {order.customer.address}</p>
           </div>
-        ))}
 
-        <h3>Order Total: ${order.total.toFixed(2)}</h3>
+          <h3>Ordered Products</h3>
+
+          {order.items.map((item) => (
+            <div key={item.id} className="confirmation-item">
+              <p>{item.title}</p>
+              <p>Quantity: {item.quantity}</p>
+              <p>
+                Subtotal: $
+                {(item.price * item.quantity).toFixed(2)}
+              </p>
+            </div>
+          ))}
+
+          <h3 className="confirmation-total">
+            Order Total: ${order.total.toFixed(2)}
+          </h3>
+        </div>
       </div>
     );
   }
-  
+
   if (cartItems.length === 0) {
     return (
       <div className="checkout-page">
-        <h1>Checkout</h1>
-        <p>Your cart is empty. Add products before checking out.</p>
+        <div className="empty-checkout">
+          <h1>Checkout</h1>
+          <p>Your cart is empty. Add products before checking out.</p>
+        </div>
       </div>
     );
   }
@@ -92,22 +99,20 @@ function Checkout() {
   return (
     <div className="checkout-page">
       <h1>Checkout</h1>
-      
-      <h2>Order Summary</h2>
 
-      {cartItems.length === 0 ? (
-        <p>Your cart is empty.</p>
-      ) : (
+      <div className="checkout-container">
         <div className="order-summary">
+          <h2>Order Summary</h2>
+
           {cartItems.map((item) => (
             <div key={item.id} className="order-item">
               <img
                 src={item.thumbnail}
                 alt={item.title}
-                width="80"
+                className="order-item-image"
               />
 
-              <div>
+              <div className="order-item-details">
                 <h3>{item.title}</h3>
                 <p>Price: ${item.price}</p>
                 <p>Quantity: {item.quantity}</p>
@@ -119,49 +124,54 @@ function Checkout() {
             </div>
           ))}
 
-          <h3>Grand Total: ${cartTotal.toFixed(2)}</h3>
+          <h3 className="grand-total">
+            Grand Total: ${cartTotal.toFixed(2)}
+          </h3>
         </div>
-      )}
 
-      <h2>Customer Details</h2>
+        <div className="customer-details">
+          <h2>Customer Details</h2>
 
-      <form onSubmit={handleSubmit}>
-        <input type="text"
-         name="fullName" 
-         placeholder="Full Name"
-         value={customer.fullName}
-         onChange={handleChange}
-         required
-          />
-
-          <input
-           type="email" 
-           name="email" 
-           placeholder="Email Address"
-           value={customer.email}
-           onChange={handleChange}
-           required
+          <form onSubmit={handleSubmit} className="checkout-form">
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Full Name"
+              value={customer.fullName}
+              onChange={handleChange}
+              required
             />
 
             <input
-             type="tel" 
-             name="phone"
-             placeholder="Phone Number"
-             value={customer.phone}
-             onChange={handleChange}
-             required  
-             />
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              value={customer.email}
+              onChange={handleChange}
+              required
+            />
 
-             <textarea 
-               name="address" 
-               placeholder="Delivery Address"
-               value={customer.address}
-               onChange={handleChange}
-               required
-               />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Phone Number"
+              value={customer.phone}
+              onChange={handleChange}
+              required
+            />
 
-               <button type="submit">Continue</button>
-      </form>
+            <textarea
+              name="address"
+              placeholder="Delivery Address"
+              value={customer.address}
+              onChange={handleChange}
+              required
+            />
+
+            <button type="submit">Place Order</button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
