@@ -120,6 +120,7 @@ function Checkout() {
               <img
                 src={item.thumbnail}
                 alt={item.title}
+                loading="lazy"
                 className="order-item-image"
               />
 
