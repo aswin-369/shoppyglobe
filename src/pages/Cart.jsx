@@ -1,5 +1,6 @@
 
 import { useSelector, useDispatch } from "react-redux";
+import { Link } from "react-router-dom";
 
 import {
   removeFromCart,
@@ -85,6 +86,12 @@ function Cart() {
 
       <div className="cart-total">
         <h2>Total: ${cartTotal.toFixed(2)}</h2>
+
+        {cartItems.length > 0 && (
+    <Link to="/checkout" className="checkout-button">
+      Proceed to Checkout
+    </Link>
+  )}
       </div>
     </div>
   );
